@@ -108,6 +108,43 @@ internal class Program
             Console.WriteLine(user);
         }
 
+
+        // Case 2 Smart Heater
+        Console.WriteLine("\n========== CASE 2 ==========");
+        var heater1 = new Heater(1, "Living Room", 16, true);
+        var heater2 = new Heater(2, "Bedroom", 20, true);
+        var heater3 = new Heater(3, "Living Room", 25.5, false);
+        var heater4 = new Heater(4, "Living Room", 22, true);
+        var heater5 = new Heater(5, "Living Room", 18.4, false);
+        var heater6 = new Heater(6, "Living Room", 16.1, true);
+        List<Heater> heaters = new List<Heater> { heater1, heater2, heater3, heater4, heater5, heater6 };
+
+        // Task 1 Heater Active + < 20
+        Console.WriteLine("\n========== Task 1 ==========");
+        var activeHeaters = heaters.Where(n => n.IsOn && n.Temperature < 20);
+        foreach (var heater in activeHeaters)
+        {
+            Console.WriteLine($"{heater.Room} - {heater.Temperature}");
+        }
+
+        // Task 2 Avg Active Heater
+        Console.WriteLine("\n========== Task 2 ==========");
+        var avgActiveHeaters = heaters.Where(n => n.IsOn).Average(n => n.Temperature);
+        Console.WriteLine("Average Active Heaters: " + avgActiveHeaters);
+
+        // Task 3 The most highest temperatur heater
+        Console.WriteLine("\n========== Task 3 ==========");
+        var highestTempHeater = heaters.MaxBy(n => n.Temperature);
+        Console.WriteLine($"The most highest temp heater: {highestTempHeater?.Room} - {highestTempHeater?.Temperature}C");
+
+        // Task 4 Grouping by room
+        Console.WriteLine("\n========== Task 4 ==========");
+        var heatersPerRoom = heaters.GroupBy(n => n.Room);
+        foreach (var heater in heatersPerRoom)
+        {
+            Console.WriteLine($"{heater.Key}: {heater.Count()} Heater");
+
+        }
     }
 }
 
